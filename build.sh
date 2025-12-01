@@ -10,6 +10,7 @@ git submodule update
 source poky/oe-init-build-env
 
 CONFLINE="MACHINE = \"qemuarm64\""
+CONFFLAG="CFLAGS:append = \" -Wno-incompatible-pointer-types\""
 
 cat conf/local.conf | grep "${CONFLINE}" > /dev/null
 local_conf_info=$?
@@ -17,6 +18,7 @@ local_conf_info=$?
 if [ $local_conf_info -ne 0 ];then
 	echo "Append ${CONFLINE} in the local.conf file"
 	echo ${CONFLINE} >> conf/local.conf
+	echo ${CONFFLAG} >> conf/local.conf
 	
 else
 	echo "${CONFLINE} already exists in the local.conf file"
